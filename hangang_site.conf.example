@@ -1,0 +1,55 @@
+# Hangang GH200 site configuration (copy to hangang_site.conf; set your allocation).
+# Environment variables still take precedence over every value below.
+
+HANGANG_ACCOUNT="${HANGANG_ACCOUNT:-}"
+HANGANG_PARTITION="${HANGANG_PARTITION:-natStr}"
+HANGANG_QOS="${HANGANG_QOS:-normal}"
+HANGANG_COMMENT="${HANGANG_COMMENT:-}"
+HANGANG_GPU_TYPE_CONSTRAINT="${HANGANG_GPU_TYPE_CONSTRAINT:-}"
+
+HANGANG_GPUS_PER_NODE="${HANGANG_GPUS_PER_NODE:-4}"
+HANGANG_CPUS_PER_TASK="${HANGANG_CPUS_PER_TASK:-8}"
+HANGANG_WALLTIME_SMALL="${HANGANG_WALLTIME_SMALL:-01:00:00}"
+HANGANG_WALLTIME_LARGE="${HANGANG_WALLTIME_LARGE:-04:00:00}"
+
+MAX_ACTIVE_JOBS="${MAX_ACTIVE_JOBS:-3}"
+MAX_ACTIVE_GPUS="${MAX_ACTIVE_GPUS:-256}"
+STOP_ON_FAILURE="${STOP_ON_FAILURE:-1}"
+POLL_SECONDS="${POLL_SECONDS:-30}"
+
+# Site-native toolchain: selected and validated by source ./hangang_env.sh.
+# CUDA-12.8 build pins nvidia/25.3 and cray-mpich/9.0.1 in hangang_env.sh.
+HANGANG_MODULES="${HANGANG_MODULES-}"
+HANGANG_TOOLCHAIN="${HANGANG_TOOLCHAIN:-cray}"
+HANGANG_CUDA_HOME="${HANGANG_CUDA_HOME-}"
+HANGANG_NCCL_HOME="${HANGANG_NCCL_HOME-}"
+# Cray MPICH on Hangang links against libfabric.  CMake try_compile does not
+# reliably inherit the implicit Cray libfabric search path, so keep the exact
+# pilot location explicit for clean-shell builds.
+HANGANG_LIBFABRIC_HOME="${HANGANG_LIBFABRIC_HOME:-/opt/cray/libfabric/2.3.1}"
+# nvcc does not inherit the implicit MPI include path carried by Cray CC/ftn.
+# This must match the active Cray MPICH module; discovered by hangang_env.sh.
+HANGANG_CRAY_MPI_INCLUDE="${HANGANG_CRAY_MPI_INCLUDE-}"
+HANGANG_NVSHMEM_HOME="${HANGANG_NVSHMEM_HOME:-}"
+HANGANG_ENABLE_NVSHMEM="${HANGANG_ENABLE_NVSHMEM:-0}"
+HANGANG_CMAKE="${HANGANG_CMAKE:-/apps/common/cmake/4.2.3/aarch64/bin/cmake}"
+
+CUDECOMP_SOURCE_OVERRIDE="${CUDECOMP_SOURCE_OVERRIDE:-}"
+CUDECOMP_VERSION_OVERRIDE="${CUDECOMP_VERSION_OVERRIDE:-}"
+CUDECOMP_OVERRIDE_REASON="${CUDECOMP_OVERRIDE_REASON:-}"
+
+HANGANG_GPU_REQUEST_STYLE="${HANGANG_GPU_REQUEST_STYLE:-gres}"
+HANGANG_GPU_BIND_MODE="${HANGANG_GPU_BIND_MODE:-auto}"
+HANGANG_PARTIAL_GPU_ALLOC="${HANGANG_PARTIAL_GPU_ALLOC:-1}"
+# Hangang site policy requires exclusive node allocation for multi-node jobs.
+# The initial probe also uses exclusive node allocation.
+HANGANG_EXCLUSIVE="${HANGANG_EXCLUSIVE:-1}"
+
+CANS_WARMUP="${CANS_WARMUP:-5}"
+CANS_ITERS="${CANS_ITERS:-20}"
+POISSON_WARMUP="${POISSON_WARMUP:-5}"
+POISSON_ITERS="${POISSON_ITERS:-20}"
+COMPARE_PERF_REPEATS="${COMPARE_PERF_REPEATS:-3}"
+
+# NP256 benchmark: never submit more than 256 ranks/GPUs per case.
+HANGANG_CAMPAIGN_MAX_NP=256

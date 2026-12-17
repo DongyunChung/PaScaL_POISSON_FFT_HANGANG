@@ -1,0 +1,24 @@
+Senior-source provenance for the comparison package
+===================================================
+
+Each ORIGINAL/ARCHIVE pair below has identical file contents.
+
+[senior standalone main]
+ORIGINAL 85c7723a66d96c94f5a5cd235fc59671247af7022e67df68d0946c4e9d69178e
+ARCHIVE  85c7723a66d96c94f5a5cd235fc59671247af7022e67df68d0946c4e9d69178e  CaNS/src/main.f90.senior_original
+
+[senior full CFD main backup]
+ORIGINAL 7bbce6da76df96d55bc7be15b8e653dd85faf8126154684e83846332d54b7e89
+ARCHIVE  7bbce6da76df96d55bc7be15b8e653dd85faf8126154684e83846332d54b7e89  CaNS/src/main.f90.ns
+
+[senior earlier periodic benchmark]
+ORIGINAL 65a7712a9f94bee3855981968f8bb7b64299e8744987bf6243e4a91cfa87b1cd
+ARCHIVE  65a7712a9f94bee3855981968f8bb7b64299e8744987bf6243e4a91cfa87b1cd  CaNS/main_poisson_bench.senior_original.f90
+
+[senior GPU solver]
+ORIGINAL 9a7616c141269df6df864b91658c62f54654e8932a6d10f4efa607bd9f75f6d9
+ARCHIVE  9a7616c141269df6df864b91658c62f54654e8932a6d10f4efa607bd9f75f6d9  CaNS/src/solver_gpu.f90.senior_original
+
+Active comparison sources:
+596ff877538ce2cad7da2b12b69240c1c28b3c48c48583cee1ef14b26c642a0c  CaNS/src/main.f90
+ae4ce572b25fffe26891051cfeb74eb55270644d7ffb7b865e8f34d0e62889ee  CaNS/src/solver_gpu.f90

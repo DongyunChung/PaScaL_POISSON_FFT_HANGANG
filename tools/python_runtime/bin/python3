@@ -1,0 +1,4 @@
+#!/bin/bash
+# Keep shell/python calls throughout the campaign on one checked interpreter.
+: "${HANGANG_PYTHON_REAL:?Source tools/ensure_python.sh before using this wrapper}"
+exec "${HANGANG_PYTHON_REAL}" "$@"
